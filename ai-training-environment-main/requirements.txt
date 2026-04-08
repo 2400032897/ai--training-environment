@@ -1,0 +1,6 @@
+numpy
+tqdm
+torch
+flask
+flask-cors
+opencv-python

@@ -1,0 +1,74 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Python: Current File",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${file}",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Python: Train Agent",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "main.py",
+      "console": "integratedTerminal",
+      "args": [
+        "--mode",
+        "train"
+      ],
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}"
+      }
+    },
+    {
+      "name": "Python: Train Agent (100 episodes)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "main.py",
+      "console": "integratedTerminal",
+      "args": [
+        "--mode",
+        "train",
+        "--episodes",
+        "100",
+        "--render-every",
+        "20"
+      ]
+    },
+    {
+      "name": "Python: Start API Server",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "deployment.py",
+      "console": "integratedTerminal",
+      "env": {
+        "FLASK_ENV": "development",
+        "FLASK_DEBUG": "1"
+      }
+    },
+    {
+      "name": "Python: Debug Tests",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/test_environment.py",
+      "console": "integratedTerminal",
+      "purpose": [
+        "debug-test"
+      ],
+      "justMyCode": false
+    },
+    {
+      "name": "Python: Evaluate Checkpoint",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/evaluate.py",
+      "console": "integratedTerminal",
+      "args": [
+        "--checkpoint",
+        "checkpoints/checkpoint_episode_40.pt"
+      ]
+    }
+  ]
+}
